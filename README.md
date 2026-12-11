@@ -1,3 +1,34 @@
+> **關於這個 repo**：這是 TibaMe GAE265 第 3 組「好險有你 TripCare」團隊專題的 fork（2026/10～12，多人協作），**不是個人從零開發的專案**。
+> 原始 issue、PR 討論在團隊 repo，該 repo 轉為 private 後外部無法瀏覽；本 repo 保留完整 commit 歷史。
+
+# 好險有你 TripCare
+
+依旅行規劃推薦旅遊保險，出事時再依保險條款協助釐清能不能理賠、要準備哪些文件的 SPA。技術棧：FastAPI、PostgreSQL（pgvector）、LangGraph、Vite + React + TanStack Router。
+
+## 我負責的部分
+
+我負責 5 號 Agent「出事了：幫我處理理賠」的**事件釐清**：旅客用自然語言描述出事經過，系統一路問到能下結論，再產出理賠待辦。
+
+- **LangGraph StateGraph**：`gate`／`understand`／`ask`／`conclude`／`revise`／`answer` 六個節點，每一輪對話跑一次圖。
+- **LLM 只負責聽懂，判斷與數字由程式計算**：要問什麼、何時結束、日期與延誤時數的換算、條款結論都寫在 Python 規則裡，行為可測、可重現（[ADR-0004](docs/adr/0004-llm-never-produces-numbers.md)）。
+- **送進 LLM 之前先去識別化**：姓名、證號、電話等個資用程式規則遮蔽，不是請 LLM 遮蔽（[ADR-0009](docs/adr/0009-policy-document-personal-data.md)）。
+- **依條款判斷可否理賠並產生待辦**：結論分「可能適用」「不在保障範圍」「資訊不足」，並依結論產生理賠文件待辦。
+- **條款問答**：`create_agent` 搭配唯讀的條文檢索工具，LLM 只能依查到的條文原文回答，出處取自工具實際查到的條文，金額與天數不由 LLM 生成。
+- **「小助理幫你說」**：在國外出事時，把需要的文件與請櫃檯載明的項目，翻成當地語言加英文給櫃檯人員看；文件清單由程式決定，LLM 只負責翻譯。
+- **用真模型量測穩定度與推理強度**：多輪劇本的成功率、秒數，以及條款問答在不同 `reasoning_effort` 下的表現，結果寫成報告放在 [`docs/reports/`](docs/reports/)。
+
+程式位置：後端 `backend/app/agents/incident/`，前端 `frontend/src/features/incident/`。
+
+## 數字
+
+- 在團隊 repo 的 commit：**85**（另有 136 個合併 PR 的 merge commit；全專案共 1452，多位組員）
+- 開過的 issue：**60**、PR：**60**（規格、功能、修正與量測報告）
+
+
+---
+
+（以下為原專案 README）
+
 # gae265_03_group_project
 
 根據旅行規劃推薦旅遊保險、並依條款回答問題的 SPA。名詞定義見 [GLOSSARY.md](GLOSSARY.md)。
