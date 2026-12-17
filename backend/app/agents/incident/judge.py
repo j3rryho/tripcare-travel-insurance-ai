@@ -9,22 +9,41 @@ import re
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, time, timedelta
 
+from app.agents.incident.judge_keys import (
+    ACTUAL_DATE_KEY as ACTUAL_DATE_KEY,
+)
+from app.agents.incident.judge_keys import (
+    DATE_INFERRED_KEY as DATE_INFERRED_KEY,
+)
+from app.agents.incident.judge_keys import (
+    DATE_INFERRED_LABEL as DATE_INFERRED_LABEL,
+)
+from app.agents.incident.judge_keys import (
+    DELAY_BAND_KEY as DELAY_BAND_KEY,
+)
+from app.agents.incident.judge_keys import (
+    DELAY_BAND_OVER as DELAY_BAND_OVER,
+)
+from app.agents.incident.judge_keys import (
+    DELAY_BAND_UNDER as DELAY_BAND_UNDER,
+)
+from app.agents.incident.judge_keys import (
+    DELAY_HOURS_KEY as DELAY_HOURS_KEY,
+)
+from app.agents.incident.judge_keys import (
+    FIRST_ALT_KEY as FIRST_ALT_KEY,
+)
+from app.agents.incident.judge_keys import (
+    INFERRED_NOTE as INFERRED_NOTE,
+)
+from app.agents.incident.judge_keys import (
+    PLANNED_DATE_KEY as PLANNED_DATE_KEY,
+)
+from app.agents.incident.judge_keys import (
+    THRESHOLD_HOURS as THRESHOLD_HOURS,
+)
 from app.contracts.common import Conclusion
 
-THRESHOLD_HOURS = 4
-DELAY_HOURS_KEY = "delay_hours"
-# 旅客不記得起飛時間，只回答「延誤有沒有滿門檻」（#C）；值由門檻組出，不寫死「4」
-DELAY_BAND_KEY = "delay_band"
-DELAY_BAND_OVER = f"{THRESHOLD_HOURS} 小時以上"
-DELAY_BAND_UNDER = f"未滿 {THRESHOLD_HOURS} 小時"
-FIRST_ALT_KEY = "first_alt"
-PLANNED_DATE_KEY = "date"  # 共同欄位的事故日期，當作原定起飛日期（Boris 11/07 確認）
-ACTUAL_DATE_KEY = "dep_act_date"
-# 事故日期是從實際起飛日期推定的（旅客沒說原定起飛日）：記推定出的日期，日期被改掉就不再成立（#451）。
-# 跨午夜的延誤可能推錯一天，目前不處理
-DATE_INFERRED_KEY = "date_inferred"
-DATE_INFERRED_LABEL = "依實際起飛日期推定的事故日"
-INFERRED_NOTE = "依實際起飛日期推定事故日"
 _TIME = re.compile(r"^\s*(\d{1,2})[:：](\d{2})\s*$")
 _DATE = re.compile(r"^\s*(\d{4})[/-](\d{1,2})[/-](\d{1,2})\s*$")
 
